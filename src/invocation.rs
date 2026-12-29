@@ -9,10 +9,10 @@
 /// the Lua has to already be one single-quoted word. The quotes are not part
 /// of the program xmake runs; `lua_source` strips one pair before comparing.
 pub(crate) const DEBUG_BUILD_SNIPPET: &str =
-    "'os.execv(\"xmake\", {\"f\", \"-m\", \"debug\", \"-y\"}); os.execv(\"xmake\", {})'";
+    "'os.execv([[xmake]], {[[f]], [[-m]], [[debug]], [[-y]]}); os.execv([[xmake]], {})'";
 
 #[cfg(test)]
-pub(crate) const TERMINAL_DEBUG_SNIPPET: &str = "'os.execv(\"xmake\", {\"f\", \"-m\", \"debug\", \"-y\"}); os.execv(\"xmake\", {}); os.execv(\"xmake\", {\"run\", \"-d\"})'";
+pub(crate) const TERMINAL_DEBUG_SNIPPET: &str = "'os.execv([[xmake]], {[[f]], [[-m]], [[debug]], [[-y]]}); os.execv([[xmake]], {}); os.execv([[xmake]], {[[run]], [[-d]]})'";
 
 /// What the first positional word is, including xmake's short aliases.
 /// `xmake --help` (3.1) is the source of the action and plugin names.

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Lua `-c` task scripts use long bracket strings instead of double quotes, so tasks work in Windows PowerShell 5.1, which strips embedded double quotes from native command arguments.
+
 ## 0.4.0
 
 - Highlight xmake files from the tree-sitter-lua query instead of a hand-kept list of API names. Calls are matched by shape, so `add_urls`, `add_versions`, `on_test`, `package:config(...)` and `os.cp(...)` are no longer mistaken for variables.
